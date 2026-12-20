@@ -1,30 +1,21 @@
-const games = [
-  {
-    id: 'ricochet', title: 'Ricochet Survivor', url: 'https://playgama.ai/play/pke3ycrpl4kwmm',
-    genre: ['Sobrevivência', 'Survival'],
-    intro: ['Rebata projéteis, evolua suas armas e sobreviva a ondas de inimigos no espaço.',
-      'Bounce shots, upgrade your weapons and survive waves of enemies in space.']
-  },
-  {
-    id: 'gravity', title: 'Gravity Grinder', url: 'https://playgama.ai/play/tqhshsmimtkz34',
-    genre: ['Incremental', 'Incremental'],
-    intro: ['Triture asteroides, ganhe moedas e transforme sua máquina em uma fábrica galáctica.',
-      'Crush asteroids, earn coins and turn your machine into a galactic factory.']
-  },
-  {
-    id: 'magnet', title: 'Magnet Mayhem', subtitle: 'City Crusher', url: 'https://playgama.ai/play/dnm3e6an3a4gyk',
-    genre: ['Ação', 'Action'],
-    intro: ['Use um ímã gigante para atrair carros e lançar tudo contra os prédios da cidade.',
-      'Use a giant magnet to grab cars and fling them at buildings across the city.']
-  },
-  {
-    id: 'flip', title: 'Flip Freight', url: 'https://playgama.ai/play/4mza6z3pbmvi4q',
-    genre: ['Quebra-cabeça', 'Puzzle'],
-    intro: ['Mude a direção das esteiras e leve cada caixa ao destino certo com o mínimo de trocas.',
-      'Flip conveyor belts to deliver each crate to its destination in as few moves as possible.']
-  }
-]
 const $ = selector => document.querySelector(selector)
+const intros = {
+  ricochet: [$('#intro').textContent, 'Bounce shots, upgrade your weapons and survive waves of enemies in space.'],
+  gravity: ['Triture asteroides, ganhe moedas e transforme sua máquina em uma fábrica galáctica.',
+    'Crush asteroids, earn coins and turn your machine into a galactic factory.'],
+  magnet: ['Use um ímã gigante para atrair carros e lançar tudo contra os prédios da cidade.',
+    'Use a giant magnet to grab cars and fling them at buildings across the city.'],
+  flip: ['Mude a direção das esteiras e leve cada caixa ao destino certo com o mínimo de trocas.',
+    'Flip conveyor belts to deliver each crate to its destination in as few moves as possible.']
+}
+const games = Array.from(document.querySelectorAll('#grid .card'), card => {
+  const id = card.dataset.id
+  const [title, subtitle] = card.querySelector('strong').textContent.split(': ')
+  const label = card.querySelector('small')
+  card.querySelector('div').insertAdjacentHTML('beforeend',
+    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>')
+  return {card, id, title, subtitle, url: card.href, genre: [label.textContent, label.dataset.en], intro: intros[id]}
+})
 const fullName = game => game.title + (game.subtitle ? ': ' + game.subtitle : '')
 const hero = $('.hero'), genre = $('#genre'), dialog = $('dialog'), video = $('video')
 let current = 0, lang = 0
@@ -61,11 +52,10 @@ hero.addEventListener('touchend', event => {
 })
 
 function catalog() {
-  $('#grid').innerHTML = games.filter(game => !genre.value || game.genre[0] === genre.value)
-    .map(game => `<a class="card" target="_blank" rel="noopener" href="${game.url}" aria-label="${lang ? 'Play' : 'Jogar'} ${fullName(game)}">
-      <img src="assets/${game.id}.webp" width="800" style="height:auto" alt="">
-      <div><strong>${game.title}</strong><small>${game.genre[lang]}</small>
-      <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></div></a>`).join('')
+  games.forEach(game => {
+    game.card.hidden = !!genre.value && game.genre[0] !== genre.value
+    game.card.setAttribute('aria-label', `${lang ? 'Play' : 'Jogar'} ${fullName(game)}`)
+  })
 }
 genre.onchange = catalog
 $('footer').append($('.social').cloneNode(true))

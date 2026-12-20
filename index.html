@@ -4,10 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b0a11">
-  <meta name="description" content="Conheça os jogos da Nimbravox Games, assista aos trailers e jogue grátis no navegador.">
+  <meta name="description" content="Jogue Ricochet Survivor, Gravity Grinder, Magnet Mayhem e Flip Freight grátis no navegador. Confira os trailers e jogue no celular ou PC sem instalar nada.">
   <title>Nimbravox Games — Jogos online grátis</title>
+  <link rel="canonical" href="https://nimbravoxgames.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nimbravox Games">
+  <meta property="og:title" content="Nimbravox Games — Jogos online grátis">
+  <meta property="og:description" content="Assista aos trailers e jogue grátis no celular ou PC, direto no navegador.">
+  <meta property="og:url" content="https://nimbravoxgames.github.io/">
+  <meta property="og:image" content="https://nimbravoxgames.github.io/assets/nimbravox-games.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Capas de Ricochet Survivor, Gravity Grinder, Magnet Mayhem e Flip Freight">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://nimbravoxgames.github.io/#studio",
+        "name": "Nimbravox Games",
+        "url": "https://nimbravoxgames.github.io/",
+        "logo": "https://nimbravoxgames.github.io/assets/n.svg",
+        "sameAs": ["https://www.youtube.com/@nimbravoxgames", "https://www.instagram.com/nimbravoxgames/", "https://www.tiktok.com/@nimbravox.games"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Nimbravox Games",
+        "url": "https://nimbravoxgames.github.io/",
+        "inLanguage": ["pt-BR", "en"],
+        "publisher": {"@id": "https://nimbravoxgames.github.io/#studio"}
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/n.svg">
   <link rel="stylesheet" href="site.css">
+  <noscript><style>.controls,#trailer,.filter,.language,#menu{display:none}</style></noscript>
   <script defer src="site.js"></script>
 </head>
 <body id="inicio">
@@ -44,9 +79,9 @@
       <div class="wrap stage">
         <div class="copy">
           <div class="tag"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 0 2 14h8L8 24l14-15h-9Z"/></svg><span data-en="Featured">Em destaque</span></div>
-          <div aria-live="polite"><h1></h1><p id="intro"></p></div>
+          <div aria-live="polite"><h1>Ricochet <span>Survivor</span></h1><p id="intro">Rebata projéteis, evolua suas armas e sobreviva a ondas de inimigos no espaço.</p></div>
           <div class="actions">
-            <a id="launch" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span data-en="Play now">Jogar agora</span></a>
+            <a id="launch" href="https://playgama.ai/play/pke3ycrpl4kwmm" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span data-en="Play now">Jogar agora</span></a>
             <button id="trailer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><use href="#play" x="6" y="6" width="12" height="12"/></svg><span data-en="Watch trailer">Ver trailer</span></button>
           </div>
         </div>
@@ -67,7 +102,24 @@
           <select id="genre" aria-label="Gênero"></select><svg class="down"><use href="#arrow"/></svg>
         </label>
       </div>
-      <div id="grid"></div>
+      <div id="grid">
+        <a class="card" data-id="ricochet" href="https://playgama.ai/play/pke3ycrpl4kwmm" target="_blank" rel="noopener">
+          <img src="assets/ricochet.webp" width="800" height="450" alt="">
+          <div><strong>Ricochet Survivor</strong><small data-en="Survival">Sobrevivência</small></div>
+        </a>
+        <a class="card" data-id="gravity" href="https://playgama.ai/play/tqhshsmimtkz34" target="_blank" rel="noopener">
+          <img src="assets/gravity.webp" width="800" height="450" alt="">
+          <div><strong>Gravity Grinder</strong><small data-en="Incremental">Incremental</small></div>
+        </a>
+        <a class="card" data-id="magnet" href="https://playgama.ai/play/dnm3e6an3a4gyk" target="_blank" rel="noopener">
+          <img src="assets/magnet.webp" width="800" height="450" alt="">
+          <div><strong>Magnet Mayhem: City Crusher</strong><small data-en="Action">Ação</small></div>
+        </a>
+        <a class="card" data-id="flip" href="https://playgama.ai/play/4mza6z3pbmvi4q" target="_blank" rel="noopener">
+          <img src="assets/flip.webp" width="800" height="450" alt="">
+          <div><strong>Flip Freight</strong><small data-en="Puzzle">Quebra-cabeça</small></div>
+        </a>
+      </div>
     </section>
     <section id="sobre" class="wrap">
       <h2 data-en="About Nimbravox">Sobre a Nimbravox</h2>
