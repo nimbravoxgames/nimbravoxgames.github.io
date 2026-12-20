@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0a11">
+  <meta name="description" content="Conheça os jogos da Nimbravox Games, assista aos trailers e jogue grátis no navegador.">
+  <title>Nimbravox Games — Jogos online grátis</title>
+  <link rel="icon" href="assets/n.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="inicio">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3l13 8q2 1 0 2L8 21q-3 2-3-1Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><img src="assets/n.svg" width="48" alt=""><span>Nimbravox<small>Games</small></span></a>
+      <nav>
+        <a href="#inicio" data-en="Home">Início</a>
+        <a href="#jogos" data-en="Games">Jogos</a>
+        <a href="#sobre" data-en="About">Sobre</a>
+      </nav>
+      <div class="tools">
+        <div class="social">
+          <a href="https://www.youtube.com/@nimbravoxgames" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor" stroke="none"/><path fill="#0b0a11" stroke="none" d="M10 8v8l6-4Z"/></svg></a>
+          <a href="https://www.instagram.com/nimbravoxgames/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".6"/></svg></a>
+          <a href="https://www.tiktok.com/@nimbravox.games" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 2h4q.8 5 5 5v4q-3 0-5-1.6V16a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3Z"/></svg></a>
+        </div>
+        <label class="language">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+          <select aria-label="Idioma / Language" id="lang"><option>PT</option><option>EN</option></select>
+          <svg class="down"><use href="#arrow"/></svg>
+        </label>
+        <button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="Destaques">
+      <img id="art" src="assets/ricochet-hero.webp" fetchpriority="high" alt="">
+      <div class="wrap stage">
+        <div class="copy">
+          <div class="tag"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 0 2 14h8L8 24l14-15h-9Z"/></svg><span data-en="Featured">Em destaque</span></div>
+          <div aria-live="polite"><h1></h1><p id="intro"></p></div>
+          <div class="actions">
+            <a id="launch" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span data-en="Play now">Jogar agora</span></a>
+            <button id="trailer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><use href="#play" x="6" y="6" width="12" height="12"/></svg><span data-en="Watch trailer">Ver trailer</span></button>
+          </div>
+        </div>
+        <div class="controls">
+          <div id="dots"></div>
+          <div class="arrows">
+            <button id="prev" aria-label="Anterior"><svg><use href="#arrow"/></svg></button>
+            <button id="next" aria-label="Próximo"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="jogos" class="wrap">
+      <div class="section-bar">
+        <h2 data-en="Our games">Nossos jogos</h2>
+        <label class="filter">
+          <svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+          <select id="genre" aria-label="Gênero"></select><svg class="down"><use href="#arrow"/></svg>
+        </label>
+      </div>
+      <div id="grid"></div>
+    </section>
+    <section id="sobre" class="wrap">
+      <h2 data-en="About Nimbravox">Sobre a Nimbravox</h2>
+      <p data-en="Nimbravox Games makes free browser games. From battles in space to conveyor belt puzzles, you can play on your phone or computer without installing anything.">A Nimbravox Games cria jogos gratuitos para navegador. De batalhas no espaço a quebra-cabeças com esteiras, você pode jogar no celular ou no computador sem instalar nada.</p>
+    </section>
+  </main>
+  <footer class="wrap">© 2026 Nimbravox Games</footer>
+  <dialog aria-labelledby="movie"><div><strong id="movie"></strong><button aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><video controls playsinline></video></dialog>
+</body>
+</html>
